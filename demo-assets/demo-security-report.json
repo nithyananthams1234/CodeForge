@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "mode": "controlled local demo",
+  "uploadSecurity": "passed",
+  "checks": [
+    "Normal ZIP upload",
+    "Invalid ZIP handling",
+    "ZIP traversal protection",
+    "Absolute Windows path rejection",
+    "UNC path rejection",
+    "Symlink rejection",
+    "Case-insensitive duplicate collision rejection",
+    "Encrypted entry rejection",
+    "Individual file size enforcement",
+    "Archive depth and entry limits",
+    "Isolated UUID workspace extraction",
+    "Failure cleanup",
+    "Demo reset isolation",
+    "Secret exclusion",
+    "Export path validation",
+    "Independent package verification",
+    "Tampered package rejection"
+  ],
+  "backendTests": {
+    "passed": 138,
+    "skipped": 4,
+    "subtestsPassed": 59
+  },
+  "knownLimitations": [
+    "Not claimed as production-secure.",
+    "Docker storage-option support depends on the Docker storage driver.",
+    "Remote Git redirects remain mitigated by direct-host and redirect configuration."
+  ]
+}

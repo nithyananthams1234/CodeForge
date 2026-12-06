@@ -1,0 +1,35 @@
+{
+  "status": "PARTIALLY_COMPLETE",
+  "reference_patch_fix": "implemented",
+  "real_groq_probe": "passed",
+  "real_groq_candidate_generation": "passed",
+  "real_groq_click_package_generation": "failed_provider_fallback",
+  "accepted_tasks": 0,
+  "five_harbor_packages": "not_completed",
+  "harbor_nop": "not_run",
+  "harbor_oracle": "not_run",
+  "mutation_testing": "not_run",
+  "export": "not_completed",
+  "independent_verification": "not_completed",
+  "tamper_rejection": "not_completed",
+  "live_successful_demo": "not_created",
+  "backend_tests": {
+    "passed": 136,
+    "failed": 0,
+    "skipped": 4,
+    "subtests_passed": 59
+  },
+  "frontend_unit_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "frontend_lint": "passed",
+  "frontend_build": "passed",
+  "mocked_playwright": {
+    "passed": 4,
+    "failed": 0
+  },
+  "configured_groq_probe": "failed_for_configured_env_model",
+  "ui_walkthrough": "recorded_as_mocked_not_live",
+  "ui_walkthrough_directory": "artifacts/demo/ui-walkthrough-2026-12-06T11-22-10-919Z"
+}

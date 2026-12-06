@@ -1,0 +1,95 @@
+﻿{
+    "task_package":  {
+                         "schema_version":  "codeforge.task.v1",
+                         "task_id":  "2dd9f6b0-1b24-4912-bf38-fb5bcb79d870",
+                         "repository":  {
+                                            "version":  "snapshot:sha256:85f5324c7e6f270ad784ad6a5ae4a721e452e57596b90c31964c51fc256d68f9",
+                                            "snapshot_sha256":  "85f5324c7e6f270ad784ad6a5ae4a721e452e57596b90c31964c51fc256d68f9",
+                                            "project_root":  ".",
+                                            "language":  "python"
+                                        },
+                         "runtime":  {
+                                         "language":  "python",
+                                         "project_root":  ".",
+                                         "version":  "3.12",
+                                         "framework":  "pytest",
+                                         "dependencies":  [
+                                                              "pytest"
+                                                          ]
+                                     },
+                         "task":  {
+                                      "title":  "Add low-stock inventory alerts",
+                                      "summary":  "Add a sorted low-stock SKU query to Inventory.",
+                                      "problem_statement":  "Warehouse staff need a deterministic list of SKUs that need replenishment.",
+                                      "difficulty":  "Easy",
+                                      "requirements":  [
+                                                           "Add Inventory.low_stock(threshold).",
+                                                           "Return sorted SKUs with quantities below threshold.",
+                                                           "Reject negative thresholds with ValueError.",
+                                                           "Reject non-integer thresholds with TypeError."
+                                                       ],
+                                      "acceptance_criteria":  [
+                                                                  "low_stock rejects negative thresholds.",
+                                                                  "low_stock includes SKUs with quantity below the threshold.",
+                                                                  "Returned SKU names are sorted.",
+                                                                  "Existing add, remove, and validation behavior remains unchanged."
+                                                              ],
+                                      "evidence":  [
+                                                       "src/inventory.py"
+                                                   ],
+                                      "evidence_details":  [
+                                                               {
+                                                                   "path":  "src/inventory.py",
+                                                                   "reason":  "The Inventory class stores quantities and already provides stock operations.",
+                                                                   "symbols":  [
+                                                                                   {
+                                                                                       "name":  "Inventory",
+                                                                                       "kind":  "class",
+                                                                                       "line":  1,
+                                                                                       "end_line":  33
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "current_stock",
+                                                                                       "kind":  "function",
+                                                                                       "line":  32,
+                                                                                       "end_line":  33
+                                                                                   }
+                                                                               ]
+                                                               }
+                                                           ],
+                                      "expected_implementation_changes":  [
+                                                                              "Add Inventory.low_stock(threshold) returning sorted SKUs whose quantity is below the threshold."
+                                                                          ],
+                                      "testability":  "Set several quantities and assert low_stock returns the exact sorted SKU list.",
+                                      "existing_behavior_check":  "Inventory has stock setters and current_stock, but no method that identifies low quantities.",
+                                      "distinctive_angle":  "Adds a genuinely new inventory query with real stock data."
+                                  },
+                         "implementation":  {
+                                                "patch_file":  "reference.patch",
+                                                "affected_files":  [
+                                                                       "src/inventory.py"
+                                                                   ]
+                                            },
+                         "tests":  {
+                                       "feature_files":  [
+                                                             "test_codeforge_feature_2dd9f6b01b.py"
+                                                         ],
+                                       "regression_files":  [
+                                                                "test_codeforge_regression_2dd9f6b01b.py"
+                                                            ],
+                                       "feature_code":  "import unittest\nfrom inventory import Inventory\n\nclass FeatureTests(unittest.TestCase):\n    def test_low_stock_returns_sorted_skus(self):\n        inventory = Inventory()\n        inventory.set_stock(\"WIDGET\", 2)\n        inventory.set_stock(\"BOLT\", 5)\n        inventory.set_stock(\"NUT\", 1)\n        low_stock = getattr(inventory, \"low_stock\", None)\n        self.assertTrue(callable(low_stock))\n        self.assertEqual(low_stock(5), [\"NUT\", \"WIDGET\"])\n    def test_negative_threshold_is_rejected(self):\n        inventory = Inventory()\n        low_stock = getattr(inventory, \"low_stock\", None)\n        self.assertTrue(callable(low_stock))\n        with self.assertRaises(ValueError):\n            low_stock(-1)\n",
+                                       "regression_code":  "import unittest\nfrom inventory import Inventory\n\nclass RegressionTests(unittest.TestCase):\n    def test_add_and_remove_stock(self):\n        inventory = Inventory()\n        inventory.add_stock(\"WIDGET\", 5)\n        inventory.remove_stock(\"WIDGET\", 2)\n        self.assertEqual(inventory.current_stock(\"WIDGET\"), 3)\n    def test_negative_quantity_is_rejected(self):\n        inventory = Inventory()\n        with self.assertRaises(ValueError):\n            inventory.set_stock(\"WIDGET\", -1)\n",
+                                       "commands":  [
+                                                        "python -m pytest -q"
+                                                    ]
+                                   },
+                         "reference_patch":  "diff --git a/src/inventory.py b/src/inventory.py\n--- a/src/inventory.py\n+++ b/src/inventory.py\n@@ -27,7 +27,17 @@\n         current = self._stock.get(sku, 0)\n         if quantity \u003e current:\n             raise ValueError(\"Cannot remove more stock than exists\")\n         self.set_stock(sku, current - quantity)\n \n     def current_stock(self, sku):\n         return self._stock.get(sku, 0)\n+\n+    def low_stock(self, threshold):\n+        if not isinstance(threshold, int) or isinstance(threshold, bool):\n+            raise TypeError(\"Threshold must be an integer\")\n+        if threshold \u003c 0:\n+            raise ValueError(\"Threshold cannot be negative\")\n+        return sorted(\n+            sku for sku, quantity in self._stock.items()\n+            if quantity \u003c threshold\n+        )\n",
+                         "model":  "DEMO MODE â Deterministic local fixture, not live AI generation"
+                     },
+    "repository":  {
+                       "version":  "snapshot:sha256:85f5324c7e6f270ad784ad6a5ae4a721e452e57596b90c31964c51fc256d68f9",
+                       "snapshot_sha256":  "85f5324c7e6f270ad784ad6a5ae4a721e452e57596b90c31964c51fc256d68f9",
+                       "project_root":  ".",
+                       "language":  "python"
+                   }
+}

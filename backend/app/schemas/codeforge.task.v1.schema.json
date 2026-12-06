@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "EvidenceDetail": {
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSymbol"
+          },
+          "title": "Symbols",
+          "type": "array"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "EvidenceDetail",
+      "type": "object"
+    },
+    "EvidenceSymbol": {
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "end_line": {
+          "minimum": 1,
+          "title": "End Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "line",
+        "end_line"
+      ],
+      "title": "EvidenceSymbol",
+      "type": "object"
+    },
+    "ImplementationInfo": {
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "properties": {
+            "patch_file": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "patch_file"
+          ]
+        },
+        {
+          "properties": {
+            "reference_patch": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference_patch"
+          ]
+        }
+      ],
+      "properties": {
+        "patch_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch File"
+        },
+        "reference_patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Patch"
+        },
+        "affected_files": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Affected Files",
+          "type": "array"
+        }
+      },
+      "required": [
+        "affected_files"
+      ],
+      "title": "ImplementationInfo",
+      "type": "object"
+    },
+    "RepositoryIdentity": {
+      "additionalProperties": true,
+      "properties": {
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        },
+        "project_root": {
+          "minLength": 1,
+          "title": "Project Root",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "python",
+            "node",
+            "java",
+            "go"
+          ],
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "snapshot_sha256",
+        "project_root",
+        "language"
+      ],
+      "title": "RepositoryIdentity",
+      "type": "object"
+    },
+    "RuntimeInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "language": {
+          "enum": [
+            "python",
+            "node",
+            "java",
+            "go"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "project_root": {
+          "minLength": 1,
+          "title": "Project Root",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "framework": {
+          "minLength": 1,
+          "title": "Framework",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "language",
+        "project_root",
+        "version",
+        "framework"
+      ],
+      "title": "RuntimeInfo",
+      "type": "object"
+    },
+    "TaskDescription": {
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "problem_statement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Problem Statement"
+        },
+        "difficulty": {
+          "enum": [
+            "Easy",
+            "Medium",
+            "Hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requirements",
+          "type": "array"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "evidence_details": {
+          "items": {
+            "$ref": "#/$defs/EvidenceDetail"
+          },
+          "title": "Evidence Details",
+          "type": "array"
+        },
+        "expected_implementation_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Implementation Changes",
+          "type": "array"
+        },
+        "testability": {
+          "default": "",
+          "title": "Testability",
+          "type": "string"
+        },
+        "existing_behavior_check": {
+          "default": "",
+          "title": "Existing Behavior Check",
+          "type": "string"
+        },
+        "distinctive_angle": {
+          "default": "",
+          "title": "Distinctive Angle",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "difficulty",
+        "requirements",
+        "acceptance_criteria",
+        "evidence"
+      ],
+      "title": "TaskDescription",
+      "type": "object"
+    },
+    "TestInfo": {
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "feature_code": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "feature_code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "regression_code": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "regression_code"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "regression_code": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "regression_code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "feature_code": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "feature_code"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "feature_files": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Feature Files",
+          "type": "array"
+        },
+        "regression_files": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Regression Files",
+          "type": "array"
+        },
+        "feature_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Code"
+        },
+        "regression_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regression Code"
+        },
+        "commands": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Commands",
+          "type": "array"
+        },
+        "strategy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strategy"
+        }
+      },
+      "required": [
+        "feature_files",
+        "regression_files",
+        "commands"
+      ],
+      "title": "TestInfo",
+      "type": "object"
+    },
+    "ValidationInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "const": "passed",
+          "title": "Status",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "report_file": {
+          "title": "Report File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "score",
+        "report_file"
+      ],
+      "title": "ValidationInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "reference_patch": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference_patch"
+          ]
+        },
+        {
+          "properties": {
+            "implementation": {
+              "properties": {
+                "reference_patch": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reference_patch"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "implementation"
+          ]
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "codeforge.task.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "interface_version": {
+      "anyOf": [
+        {
+          "const": "codeforge.task.v1",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Interface Version"
+    },
+    "task_id": {
+      "format": "uuid",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "repository": {
+      "$ref": "#/$defs/RepositoryIdentity"
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeInfo"
+    },
+    "task": {
+      "$ref": "#/$defs/TaskDescription"
+    },
+    "implementation": {
+      "$ref": "#/$defs/ImplementationInfo"
+    },
+    "tests": {
+      "$ref": "#/$defs/TestInfo"
+    },
+    "reference_patch": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Patch"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValidationInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "repository",
+    "runtime",
+    "task",
+    "implementation",
+    "tests"
+  ],
+  "title": "CodeForgeTaskPackage",
+  "type": "object"
+}

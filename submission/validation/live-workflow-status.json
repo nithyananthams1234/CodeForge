@@ -1,0 +1,20 @@
+{
+  "overall": "blocked",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "ai_minimal_probe": "passed",
+  "configured_env_model_probe": "failed",
+  "configured_env_model": "llama-3.3-70b-versatile",
+  "real_candidate_generation": "passed",
+  "live_package_preflight": "failed",
+  "package_failure": "Groq package request triggered provider fallback; OpenRouter fallback also failed and the API returned HTTP 502",
+  "docker_validation": "not_completed_for_ai_generated_package",
+  "harbor_nop": "not_run",
+  "harbor_oracle": "not_run",
+  "export": "not_completed",
+  "independent_verification": "not_completed",
+  "tamper_rejection": "not_completed",
+  "mocked_playwright": "passed",
+  "live_playwright": "failed_before_package_acceptance",
+  "real_ai_or_mocks": "real Groq for connectivity and candidates; no mocked AI evidence"
+}

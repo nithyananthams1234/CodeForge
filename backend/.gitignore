@@ -1,0 +1,37 @@
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.ppk
+credentials.json
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.yaml
+secrets.yml
+service-account.json
+service_account.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime data
+uploads/
+storage/
+exports/
+artifacts/
+*.sqlite
+*.sqlite3
+*.log

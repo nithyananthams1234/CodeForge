@@ -1,0 +1,11 @@
+﻿{
+    "message":  "Validated task package exported successfully.",
+    "export":  {
+                   "success":  true,
+                   "filename":  "codeforge_task_2dd9f6b0-1b24-4912-bf38-fb5bcb79d870.zip",
+                   "file_size_bytes":  15077,
+                   "task_id":  "2dd9f6b0-1b24-4912-bf38-fb5bcb79d870",
+                   "repository_version":  "snapshot:sha256:85f5324c7e6f270ad784ad6a5ae4a721e452e57596b90c31964c51fc256d68f9",
+                   "omitted_path_count":  0
+               }
+}

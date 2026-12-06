@@ -1,0 +1,41 @@
+{
+  "status": "DEMO READY",
+  "demoZip": {
+    "path": "D:\\Projects\\CodeForge\\demo-assets\\codeforge-video-demo.zip",
+    "sizeBytes": 1479
+  },
+  "upload": "passed",
+  "repositoryAnalysis": "passed",
+  "deterministicMode": "passed",
+  "liveAIUsed": false,
+  "baseline": {
+    "startingSuite": "2 passed",
+    "featureTests": "2 failed by AssertionError",
+    "regressionTests": "2 passed"
+  },
+  "referencePatch": {
+    "applied": true,
+    "featureTests": "2 passed",
+    "regressionTests": "2 passed"
+  },
+  "taskPackage": "passed",
+  "export": {
+    "status": "passed",
+    "path": "D:\\Projects\\CodeForge\\demo-assets\\codeforge-demo-task.zip",
+    "sizeBytes": 15077
+  },
+  "independentVerification": "verified",
+  "tamperRejection": "passed",
+  "workspaceReset": "passed",
+  "actualPlaywrightWorkflow": "passed",
+  "playwrightDetails": "Upload, preview, deterministic mode, candidate, package, validation, and export completed through the actual frontend.",
+  "testResults": {
+    "backendPassed": 138,
+    "backendSkipped": 4,
+    "backendSubtestsPassed": 59,
+    "frontendUnitPassed": 4,
+    "frontendLint": "passed",
+    "frontendBuild": "passed",
+    "deterministicPlaywright": "passed"
+  }
+}

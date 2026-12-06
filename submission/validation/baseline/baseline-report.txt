@@ -1,0 +1,9 @@
+﻿Repository: https://github.com/pallets/click
+Release tag: 8.5.1
+Full commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+Git status before/after: clean
+Python: Python 3.14.7
+Install command: D:\Projects\CodeForge\competition-workspace\.venv\Scripts\python.exe -m pip install -e D:\Projects\CodeForge\competition-workspace\click pytest
+Test command: D:\Projects\CodeForge\competition-workspace\.venv\Scripts\python.exe -m pytest -q (working directory: D:\Projects\CodeForge\competition-workspace\click)
+Pytest exit code: 0
+See packages.txt and pytest-output.txt for command output.

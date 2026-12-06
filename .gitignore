@@ -1,0 +1,64 @@
+# Local secrets and environment configuration
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.ppk
+credentials.json
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.yaml
+secrets.yml
+service-account.json
+service_account.json
+
+# Python environments, bytecode, and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node dependencies and generated builds
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+
+# Local application state and uploaded/generated data
+/backend/uploads/
+/backend/exports/
+/backend/storage/
+/backend/task_factory.sqlite3
+/storage/
+/submission/.codeforge-processes.json
+
+# Local recordings and test artifacts
+/artifacts/
+/frontend/test-results/
+/frontend/playwright-report/
+/demo-assets/tampered-extracted/
+/demo-assets/tampered-package/
+/demo-assets/verify-original/
+/demo-assets/tampered-demo-task.zip
+
+# Keep the separately maintained competition checkout local
+/competition-workspace/
+
+# Logs and operating-system noise
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
